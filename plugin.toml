@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openfda-drug-labels"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "openFDA drug product label subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openfda-drug-labels"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openfda.drug_label/list",
+  "openfda.drug_label/get",
+  "openfda.drug_label/schema",
+  "health/check",
+]
+subject_kinds = ["openfda.drug_label"]
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_SEARCH"
+description = "Optional openFDA drug label search expression. Defaults to openfda.brand_name:Advil."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_DRUG"
+description = "Optional local drug-name filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_MANUFACTURER"
+description = "Optional local manufacturer-name filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_API_URL"
+description = "Optional openFDA API base URL. Defaults to https://api.fda.gov."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_LOCAL_QUERY"
+description = "Optional local text query applied to drug labels after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUG_LABELS_LIMIT"
+description = "Optional maximum label count from 1 to 1000. Defaults to 50."
+required = false
